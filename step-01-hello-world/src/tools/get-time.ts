@@ -9,13 +9,15 @@ const getTimeInput = z.object({
 		.max(64)
 		.optional()
 		.describe(
-			"An IANA time zone name, for example \"Asia/Karachi\" or \"Europe/London\". Leave it out to get the time in UTC.",
+			'An IANA time zone name, for example "Asia/Karachi" or "Europe/London". Leave it out to get the time in UTC.',
 		),
 });
 
 const getTimeOutput = z.object({
 	timezone: z.string().describe("The IANA time zone the time is shown in."),
-	localTime: z.string().describe("The current date and time in that time zone, readable by people."),
+	localTime: z
+		.string()
+		.describe("The current date and time in that time zone, readable by people."),
 	utc: z.string().describe("The same moment as an ISO 8601 timestamp in UTC."),
 });
 
@@ -36,7 +38,7 @@ export function registerGetTime(server: McpServer): void {
 		{
 			title: "Get the current time",
 			description:
-				"Get the current date and time, optionally in a given IANA time zone. Use this when the user asks what time or date it is, anywhere in the world. Convert a city to its IANA zone first, for example Lahore to \"Asia/Karachi\".",
+				'Get the current date and time, optionally in a given IANA time zone. Use this when the user asks what time or date it is, anywhere in the world. Convert a city to its IANA zone first, for example Lahore to "Asia/Karachi".',
 			inputSchema: getTimeInput,
 			outputSchema: getTimeOutput,
 			annotations: {

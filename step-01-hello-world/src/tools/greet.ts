@@ -9,7 +9,7 @@ const greetInput = z.object({
 		.trim()
 		.min(1, "Give a name to greet.")
 		.max(100, "Keep the name under 100 characters.")
-		.describe("The name of the person to greet, for example \"Ayesha\"."),
+		.describe('The name of the person to greet, for example "Ayesha".'),
 });
 
 const greetOutput = z.object({
